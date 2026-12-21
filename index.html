@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bible</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#16302a"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="Bible app with audio, daily verses and quizzes. Developed by Gerald.">
+<style>
+:root{--ink:#1d2a2f;--bg:#eef1ee;--g:#16302a;--leaf:#2f6b4f;--gold:#e2a928;--card:#fff;--line:#cfd8d2}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ece8;--bg:#0f1c19;--card:#18292560;--line:#2c4540}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,serif;padding-bottom:70px}
+header{background:var(--g);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:26px;letter-spacing:.5px}header small{color:var(--gold);font:13px system-ui}
+.langs{display:flex;gap:8px;margin-top:10px}
+button,select{font:15px system-ui;border-radius:8px;border:1px solid var(--line);padding:9px 14px;background:var(--card);color:var(--ink)}
+.langs button{background:transparent;color:#fff;border-color:#ffffff55}.langs button.on{background:var(--gold);color:#222;border-color:var(--gold);font-weight:700}
+main{max-width:720px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.v{margin:.5em 0}.v b{color:var(--leaf);font:700 12px system-ui;margin-right:6px;vertical-align:super}
+.note{font:13px system-ui;color:#9a6b00;background:#fff4d6;padding:8px 10px;border-radius:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--g)}
+nav button{flex:1;background:none;border:0;color:#cfe0d8;border-radius:0;padding:14px 2px;font-size:13px}nav button.on{color:var(--gold);box-shadow:inset 0 3px var(--gold)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.sel{border-color:var(--leaf);background:#2f6b4f33}
+.ok{color:#1b8a4b}.no{color:#c0392b}.row{display:flex;gap:8px;flex-wrap:wrap}.pri{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+h2{margin:.2em 0 .5em}
+
+body{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;line-height:1.8}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;box-shadow:0 2px 10px #0004}
+.brand{flex:1 1 auto}.tools{display:flex;gap:6px;align-items:center}.langs{width:100%;margin:0}
+#net{font:12px system-ui;padding:3px 10px;border-radius:99px;background:#2f6b4f;color:#fff}#net.off{background:#8a4b12}
+header .tools button{padding:5px 10px;font-size:13px;background:#ffffff14;color:#fff;border-color:#ffffff40}
+#inst{background:var(--gold)!important;color:#222!important;border-color:var(--gold)!important;font-weight:700}
+.card{box-shadow:0 1px 3px #0001;border-radius:12px}.v{font-size:1em}.v b{color:var(--gold);font-size:.62em;margin-right:5px}
+.v button{border:0;background:none;color:var(--leaf);opacity:.55;padding:2px 6px}.v button:hover{opacity:1}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{cursor:pointer}h2{font-weight:600}
+@media(min-width:900px){body{padding:0 0 0 210px}nav{top:0;bottom:0;right:auto;width:210px;flex-direction:column;padding-top:130px}
+nav button{flex:none;text-align:left;padding:15px 24px;font-size:16px}nav button.on{box-shadow:inset 4px 0 var(--gold);background:#ffffff10}
+header{position:fixed;left:0;top:0;width:210px;bottom:auto;z-index:6;padding:14px 18px;display:block;box-shadow:none}.langs,.tools{margin-top:8px}
+header .langs{flex-direction:column}main{max-width:780px;padding:28px 32px}}
+@media print{header,nav,.row,.card button{display:none}}
+
+#cover{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;background:radial-gradient(circle at 50% 38%,#2f6b4f 0,#16302a 55%,#0b1a16 100%);transition:opacity .5s,visibility .5s}
+#cover.gone{opacity:0;visibility:hidden}
+#cover svg{width:84px;height:84px;margin-bottom:26px;filter:drop-shadow(0 0 18px #e2a92866)}
+#cover h1{margin:0;font:700 clamp(56px,16vw,120px)/1 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:.18em;padding-left:.18em;color:#fff}
+#cover .rule{width:120px;height:3px;background:var(--gold);margin:22px auto}
+#cover p{margin:0;font:italic 20px/1.6 Georgia,serif;color:#e8efe9;max-width:30ch}
+#cover small{display:block;margin-top:8px;font:14px system-ui;color:var(--gold)}
+#cover button{margin-top:36px;font:700 17px system-ui;padding:14px 44px;border-radius:99px;background:var(--gold);color:#1d1d1d;border:0}
+#cover .by{position:absolute;bottom:22px;font:14px system-ui;color:#b9cdc3}
+
+nav button{font-size:12px}
+.hy{background:#ffe96b99;border-radius:4px}.hg{background:#9be29b99;border-radius:4px}.hb{background:#8ec9ffaa;border-radius:4px}.hp{background:#ffb3d1bb;border-radius:4px}
+.v{cursor:pointer;padding:2px 4px}.v.sel{outline:2px solid var(--gold)}.flash{animation:fl 1.6s}@keyframes fl{0%,60%{background:#e2a92899}}
+#sel{position:fixed;left:0;right:0;bottom:50px;z-index:8;background:var(--g);color:#fff;padding:8px 10px;display:none;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -3px 12px #0005}
+#sel.on{display:flex}#sel button{padding:6px 11px;font-size:13px}#sel .c{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid #fff}
+.ov{position:fixed;inset:0;z-index:120;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}.ov.on{display:flex}
+.ov div{background:var(--bg);color:var(--ink);padding:26px;border-radius:14px;max-width:340px;text-align:center}
+input[type=search]{width:100%;font:17px system-ui;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+mark{background:#ffe96b;color:#222;border-radius:3px}.res{cursor:pointer}
+#cover .ghost{background:none;border:1px solid #ffffff66;color:#fff;margin-top:12px;padding:9px 28px;font-weight:400;font-size:15px}
+@media(min-width:900px){#sel{left:210px;bottom:0}}
+@media(max-width:600px){header .tools button{padding:5px 8px}}
+
+.hsearch{display:flex;gap:6px;width:100%;margin-top:8px}
+.hsearch input[type=search]{flex:1;min-width:0;margin:0;padding:9px 12px;border-radius:8px;border:0;font:15px system-ui;background:#fff;color:#222}
+.hsearch button{background:var(--gold);color:#222;border:0;font-weight:700;padding:9px 14px}
+.hv{background:#cdb4ffbb;border-radius:4px}.ho{background:#ffc98bbb;border-radius:4px}
+.w{color:#111;border-radius:3px;padding:0 1px}.dim{opacity:.6}
+#pen{position:fixed;z-index:9;display:none;gap:7px;align-items:center;background:var(--g);padding:8px 10px;border-radius:99px;box-shadow:0 4px 16px #0006}
+#pen.on{display:flex}#pen span{font-size:18px}
+#pen button{width:28px;height:28px;border-radius:50%;padding:0;border:2px solid #fff}#pen .t{width:auto;border-radius:99px;padding:3px 10px;font-size:12px;background:#fff;color:#222;border:0}
+.v{-webkit-user-select:text;user-select:text}
+</style></head><body>
+<div id="cover"><svg viewBox="0 0 100 100"><path d="M50 12v76M28 36h44" stroke="#e2a928" stroke-width="10" stroke-linecap="round"/></svg><h1>BIBLE</h1><div class="rule"></div><p>In the beginning was the Word, and the Word was with God.</p><small>John 1:1</small><button id="open" autofocus>Open Bible</button><button class="ghost" onclick="ex()">Exit</button><div class="by">Free for everyone. No sign-up. Developed by Gerald</div></div><header><div class="brand"><h1>Bible</h1><small>Developed by Gerald</small></div><div class="tools"><button onclick="goBack()" aria-label="Go back">‹ Back</button><button onclick="home()">Home</button><button onclick="ex()">Exit</button><span id="net">Online</span><button onclick="fs(-1)" aria-label="Smaller text">A−</button><button onclick="fs(1)" aria-label="Larger text">A+</button><button id="inst" hidden>Install</button></div>
+<div class="hsearch"><input id="hq" type="search" placeholder="Search verse or word" aria-label="Search the Bible" onkeydown="if(event.key=='Enter')hs()"><button onclick="hs()">Search</button></div><div class="langs"><button data-l="en">English</button><button data-l="lg">Luganda</button><button data-l="rn">Runyakore</button></div></header>
+<main id="m"></main>
+<div id="pen"><span>🖍</span><button class="hy" onclick="penC('y')" aria-label="Yellow marker"></button><button class="hg" onclick="penC('g')" aria-label="Green marker"></button><button class="hb" onclick="penC('b')" aria-label="Blue marker"></button><button class="hp" onclick="penC('p')" aria-label="Pink marker"></button><button class="ho" onclick="penC('o')" aria-label="Orange marker"></button><button class="hv" onclick="penC('v')" aria-label="Purple marker"></button><button class="t" onclick="penC('')">Erase</button></div><div id="sel"><span id="selr" style="font:14px system-ui"></span><button class="c hy" onclick="hl('y')" aria-label="Yellow"></button><button class="c hg" onclick="hl('g')" aria-label="Green"></button><button class="c hb" onclick="hl('b')" aria-label="Blue"></button><button class="c hp" onclick="hl('p')" aria-label="Pink"></button><button onclick="hl('')">Remove</button><button onclick="cp()">Copy</button><button onclick="shr()">Share</button><button onclick="svs()">Save</button><button onclick="pick(-1)">✕ Close</button></div>
+<div class="ov" id="bye"><div><h2 id="byet">Exit Bible?</h2><p id="byeb"><button class="pri" onclick="exYes()">Yes, exit</button> <button onclick="$('#bye').classList.remove('on')">Stay</button></p></div></div><nav><button data-t="read">Read</button><button data-t="search">Search</button><button data-t="daily">Daily</button><button data-t="quiz">Quiz</button><button data-t="insp">Inspire</button><button data-t="saved">Saved</button><button data-t="about">About</button></nav>
+<script>
+var BE=null,BEP=null,BEF=false,BT={lg:null,rn:null};
+// ===== BIBLE DATA: add more books/chapters here. Each verse: {en, lg, rn}. English = King James Version (public domain).
+const B={
+"John":{3:[{en:"There was a man of the Pharisees, named Nicodemus, a ruler of the Jews:"},{en:"The same came to Jesus by night, and said unto him, Rabbi, we know that thou art a teacher come from God."},{en:"Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God."}].concat(Array(12).fill(null),[{en:"For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",lg:"Kubanga Katonda yayagala nnyo ensi n'awaayo Omwana we omuzaalibwa omu yekka, buli amukkiriza aleme okuzikirira naye abeere n'obulamu obutaggwaawo.",rn:"Ahabw'okuba Ruhanga yakunda munonga ensi, nahaaba Omwa we omwe wenka, kuba buri ou arimwikiriza atazimire, nobwo abe n'okuhuuta okutahwaho."}])},
+"Psalms":{23:[{en:"The LORD is my shepherd; I shall not want.",lg:"Mukama ye musumba wange; sirijula kintu.",rn:"Mukama niwe mwarii wangye; tindikozire."},{en:"He maketh me to lie down in green pastures: he leadeth me beside the still waters."},{en:"He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake."},{en:"Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me."},{en:"Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over."},{en:"Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever."}]},
+"Genesis":{1:[{en:"In the beginning God created the heaven and the earth.",lg:"Muntandikwa Katonda yatonda eggulu n'ensi.",rn:"Omu kutandika Ruhanga akaruga eiguru n'ensi."},{en:"And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters."},{en:"And God said, Let there be light: and there was light."}]},
+"Philippians":{4:Array(12).fill(null).concat([{en:"I can do all things through Christ which strengtheneth me.",lg:"Nsobola byonna mu oyo ampa amaanyi.",rn:"Nsobora byona omu Kristo ou ampa amaani."}])}
+};
+// Daily verses [book,chapter,verse]
+const D=[["John",3,16],["Psalms",23,1],["Genesis",1,1],["Philippians",4,13],["Psalms",23,4],["Psalms",23,6],["John",3,3]];
+const Q=[["Who built the ark?",["Moses","Noah","Abraham","David"],1,"Noah built the ark by God's command (Genesis 6)."],["Who was swallowed by a great fish?",["Jonah","Peter","Elijah","Paul"],0,"Jonah was swallowed by a great fish (Jonah 1:17)."],["Who defeated Goliath?",["Samson","Saul","David","Joshua"],2,"David defeated Goliath with a sling and a stone (1 Samuel 17)."],["How many days did God take to create the world, before resting?",["Five","Six","Seven","Ten"],1,"God created in six days and rested on the seventh (Genesis 1–2)."],["Who visited Jesus by night in John 3?",["Nicodemus","Zacchaeus","Lazarus","Matthew"],0,"Nicodemus, a Pharisee, came to Jesus by night (John 3:1–2)."],["Which Psalm begins 'The LORD is my shepherd'?",["Psalm 1","Psalm 23","Psalm 51","Psalm 100"],1,"It is Psalm 23."],["Who led Israel out of Egypt?",["Moses","Aaron","Joseph","Elijah"],0,"Moses led Israel out of Egypt (Exodus)."]];
+const Qt=[["Be strong and of a good courage; be not afraid. — Joshua 1:9 (paraphrase)"],["Faith is believing what you cannot yet see."],["Pray as though everything depends on God; work as though everything depends on you."],["Give thanks in all circumstances. — 1 Thessalonians 5:18 (paraphrase)"]];
+const Ar=[["Why daily prayer matters","Prayer is simply talking with God. A few quiet minutes each morning shapes how we face the day: with thanks, with honesty, and with trust that we are not alone."],["Reading Scripture slowly","Read one short passage twice. Ask: What does it say? What does it mean? What will I do today? Small steady reading changes a life over years."],["The good Samaritan today","Jesus taught that our neighbour is anyone in need. Kindness to a stranger, a sick relative or a hungry child is how this story lives on."]];
+const L={en:"English",lg:"Luganda",rn:"Runyakore"};
+let S={t:"read",l:localStorage.l||"en",bk:"John",ch:3,qi:[],qa:{},qd:false,sv:JSON.parse(localStorage.sv||"[]")};
+const $=s=>document.querySelector(s),m=$("#m");
+const vt=v=>v?(v[S.l]||null):null;
+function vhtml(b,c,i,v){const x=vt(v);const id=b+" "+c+":"+(i+1);
+ if(!v)return"";
+ return `<p class="v"><b>${i+1}</b>${x||`<span style="opacity:.55">${v.en} </span><em style="font:13px system-ui;color:#9a6b00">[${L[S.l]} translation not added yet]</em>`} <button style="padding:2px 8px;font-size:12px" onclick="sv('${id}')">Save</button></p>`}
+function sv(id){if(!S.sv.includes(id))S.sv.push(id);localStorage.sv=JSON.stringify(S.sv);alert("Saved: "+id)}
+function read(){const bs=Object.keys(B),cs=Object.keys(B[S.bk]);
+ if(!B[S.bk][S.ch])S.ch=cs[0];
+ let h=`<div class="row"><select onchange="S.bk=this.value;S.ch=Object.keys(B[S.bk])[0];go()">${bs.map(b=>`<option ${b==S.bk?"selected":""}>${b}</option>`)}</select><select onchange="S.ch=this.value;go()">${cs.map(c=>`<option ${c==S.ch?"selected":""}>${c}</option>`)}</select></div>
+ <div class="card"><h2>${S.bk} ${S.ch}</h2>${B[S.bk][S.ch].map((v,i)=>vhtml(S.bk,S.ch,i,v)).join("")}</div>
+ <p class="note">Tap English, Luganda or Runyakore at the top to switch. Luganda and Runyakore verses shown are a starter set and must be checked against the official Bible Society of Uganda text before public release. See About.</p>`;return h}
+function daily(){const d=D[Math.floor(Date.now()/864e5)%D.length],v=B[d[0]][d[1]][d[2]-1];
+ return `<div class="card"><h2>Verse of the day</h2><p style="font-size:20px">${vt(v)||v.en}</p><p><b>${d[0]} ${d[1]}:${d[2]}</b></p><button onclick="sv('${d[0]} ${d[1]}:${d[2]}')">Save</button> <button onclick="navigator.share&&navigator.share({text:'${(v.en).replace(/'/g,"")} — ${d[0]} ${d[1]}:${d[2]}'})">Share</button></div>`}
+function newQuiz(){S.qi=[...Q.keys()].sort(()=>Math.random()-.5).slice(0,5);S.qa={};S.qd=false;go()}
+function quiz(){if(!S.qi.length)return`<div class="card"><h2>Bible quiz</h2><p>Answer 5 questions about Bible stories. You get your marks and corrections.</p><button class="pri" onclick="newQuiz()">Start quiz</button></div>`;
+ let sc=0,h="";S.qi.forEach((q,n)=>{const [t,o,a,e]=Q[q],p=S.qa[n];if(S.qd&&p===a)sc++;
+ h+=`<div class="card"><b>${n+1}. ${t}</b>${o.map((x,i)=>`<button class="opt ${p===i?"sel":""}" ${S.qd?"disabled":""} onclick="S.qa[${n}]=${i};go()">${x}</button>`).join("")}${S.qd?(p===a?`<p class="ok">✔ Correct. +1</p>`:`<p class="no">✘ Wrong. Correct answer: <b>${o[a]}</b></p><p>${e}</p>`):""}</div>`});
+ return(S.qd?`<div class="card"><h2>Score: ${sc} / ${S.qi.length}</h2><p>${sc==5?"Excellent!":sc>=3?"Well done, keep reading!":"Keep learning, you can do it!"}</p><button class="pri" onclick="newQuiz()">Try again</button></div>`:"")+h+(S.qd?"":`<button class="pri" onclick="S.qd=true;go()">Submit answers</button>`)}
+function insp(){const q=Qt[Math.floor(Date.now()/864e5)%Qt.length][0];return`<div class="card"><h2>Today's inspiration</h2><p style="font-size:19px">“${q}”</p></div>`+Ar.map(a=>`<div class="card"><h2>${a[0]}</h2><p>${a[1]}</p></div>`).join("")}
+function saved(){return`<div class="card"><h2>Saved verses</h2>${S.sv.length?S.sv.map(x=>`<p>${x}</p>`).join(""):"<p>Nothing saved yet. Tap Save beside a verse.</p>"}</div>`}
+function about(){return`<div class="card"><h2>Bible</h2><p>Developed by Gerald.</p><p><b>Free to use.</b> No sign-up, no ads, no payment. Every feature is open to everyone.</p><p>Luganda text: Bayibuli Entukuvu (Luganda Contemporary Bible). All rights belong to the text owners.</p><p>English text: King James Version (public domain). Includes all 66 books (39 Old Testament, 27 New Testament) with audio. Tap “Install” in your browser menu (Chrome: ⋮ → Install app).</p></div>`}
+const V={read,daily,quiz,insp,saved,about};
+function go(){m.innerHTML=V[S.t]();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==S.t));document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l==S.l))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{S.t=b.dataset.t;go();scrollTo(0,0)});
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{S.l=b.dataset.l;localStorage.l=S.l;go()});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+go();
+</script><script>
+const T="Genesis:50,Exodus:40,Leviticus:27,Numbers:36,Deuteronomy:34,Joshua:24,Judges:21,Ruth:4,1 Samuel:31,2 Samuel:24,1 Kings:22,2 Kings:25,1 Chronicles:29,2 Chronicles:36,Ezra:10,Nehemiah:13,Esther:10,Job:42,Psalms:150,Proverbs:31,Ecclesiastes:12,Song of Solomon:8,Isaiah:66,Jeremiah:52,Lamentations:5,Ezekiel:48,Daniel:12,Hosea:14,Joel:3,Amos:9,Obadiah:1,Jonah:4,Micah:7,Nahum:3,Habakkuk:3,Zephaniah:3,Haggai:2,Zechariah:14,Malachi:4|Matthew:28,Mark:16,Luke:24,John:21,Acts:28,Romans:16,1 Corinthians:16,2 Corinthians:13,Galatians:6,Ephesians:6,Philippians:4,Colossians:4,1 Thessalonians:5,2 Thessalonians:3,1 Timothy:6,2 Timothy:4,Titus:3,Philemon:1,Hebrews:13,James:5,1 Peter:5,2 Peter:3,1 John:5,2 John:1,3 John:1,Jude:1,Revelation:22";
+const TS=T.split("|").map(s=>s.split(",").map(x=>{const i=x.lastIndexOf(":");return[x.slice(0,i),+x.slice(i+1)]}));
+const IM=JSON.parse(localStorage.im||"{}");let VS=[];S.ts=0;
+const slug=b=>b.toLowerCase().replace(/ /g,"-");
+async function en(bk,ch){
+ try{const r=await fetch(`https://cdn.jsdelivr.net/gh/wldeh/bible-api/bibles/en-kjv/books/${slug(bk)}/chapters/${ch}.json`);if(!r.ok)throw 0;const j=await r.json();return j.data.map(x=>x.text.trim())}catch(e){}
+ try{const r=await fetch(`https://bible-api.com/${encodeURIComponent(bk+" "+ch)}?translation=kjv`);if(!r.ok)throw 0;const j=await r.json();return j.verses.map(x=>x.text.trim())}catch(e){}
+ return null}
+function tr(bk,ch,i){const s=(B[bk]&&B[bk][ch]&&B[bk][ch][i])||{};return IM[bk+" "+ch+":"+(i+1)+":"+S.l]||s[S.l]}
+function readN(){let bs=TS[S.ts];if(!bs.find(x=>x[0]==S.bk)){S.bk=bs[0][0];S.ch=1}
+ const n=bs.find(x=>x[0]==S.bk)[1];S.ch=Math.min(S.ch,n);setTimeout(load,0);
+ return`<div class="row"><button class="${S.ts?"":"pri"}" onclick="S.ts=0;go()">Old Testament (39)</button><button class="${S.ts?"pri":""}" onclick="S.ts=1;go()">New Testament (27)</button></div>
+ <div class="row" style="margin:10px 0"><select onchange="S.bk=this.value;S.ch=1;go()">${bs.map(b=>`<option ${b[0]==S.bk?"selected":""}>${b[0]}</option>`)}</select>
+ <select onchange="S.ch=+this.value;go()">${[...Array(n).keys()].map(c=>`<option ${c+1==S.ch?"selected":""}>${c+1}</option>`)}</select></div>
+ <div class="row"><button onclick="nav(-1)">‹ Prev</button><button onclick="nav(1)">Next ›</button><button class="pri" onclick="listen()">🔊 Listen</button><button onclick="speechSynthesis.cancel()">■ Stop</button></div>
+ <div id="ch" class="card" style="margin-top:12px">Loading…</div>
+ <div class="card"><b>Offline & translations ${localStorage.dl?"✔ saved":""}</b><p id="st" style="font:14px system-ui">${BE||localStorage.dl?"✔ The whole Bible is saved on this device and works offline.":"Saving the whole Bible to this device automatically. Keep the app open while online."}</p>
+ <p style="font:14px system-ui">Add ${L[S.l]} verses from a JSON file shaped like {"John 3:16":"..."}.</p><button onclick="imp()">Import ${L[S.l]} file</button> <button onclick="pickB('en')">Load English Bible file</button> <button onclick="pickB('lg')">Load Luganda Bible file</button></div>`}
+function nav(d){const all=TS.flat(),i=all.findIndex(x=>x[0]==S.bk);let c=S.ch+d;
+ if(c<1){if(!i)return;S.bk=all[i-1][0];c=all[i-1][1]}else if(c>all[i][1]){if(i==65)return;S.bk=all[i+1][0];c=1}
+ S.ch=c;S.ts=TS[0].find(x=>x[0]==S.bk)?0:1;go();scrollTo(0,0)}
+async function load(){const bk=S.bk,ch=S.ch;const e=await en(bk,ch);const box=$("#ch");if(!box||bk!=S.bk||ch!=S.ch)return;
+ const sm=(B[bk]&&B[bk][ch])||[],len=Math.max(e?e.length:0,sm.length);VS=[];let h=`<h2>${bk} ${ch}</h2>`;
+ for(let i=0;i<len;i++){const x=e?e[i]:(sm[i]&&sm[i].en);if(!x)continue;const t=S.l=="en"?x:tr(bk,ch,i);VS[i]=t||x;
+  h+=`<p class="v"><b>${i+1}</b>${t||`<span style="opacity:.6">${x}</span> <em style="font:13px system-ui;color:#9a6b00">[${L[S.l]} not added yet]</em>`} <button style="padding:2px 8px;font-size:12px" onclick="sv('${bk} ${ch}:${i+1}')">Save</button></p>`}
+ box.innerHTML=VS.length?h:"<p>This chapter is not on your device yet. Connect to the internet once to load it, and it will then work offline.</p>"}
+function listen(){speechSynthesis.cancel();const code={en:"en",lg:"lg",rn:"nyn"}[S.l];
+ const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith(code));
+ if(!v&&S.l!="en"){alert("No "+L[S.l]+" voice is installed on this device, so audio is only available in English for now.");return}
+ VS.filter(Boolean).forEach(t=>{const u=new SpeechSynthesisUtterance(t);if(v){u.voice=v;u.lang=v.lang}u.rate=.9;speechSynthesis.speak(u)})}
+async function dl(){const q=[];TS.flat().forEach(([b,n])=>{for(let c=1;c<=n;c++)q.push([b,c])});let d=0,f=0;const st=$("#st");
+ const w=async()=>{while(q.length){const[b,c]=q.shift();if(!await en(b,c))f++;st.textContent=`Downloading ${++d} / 1189 chapters`}};
+ await Promise.all([w(),w(),w(),w()]);st.textContent=f?`Finished, but ${f} chapters failed. Press again to retry.`:(localStorage.dl=1,"Done. The whole English Bible now works offline.")}
+function imp(){const f=document.createElement("input");f.type="file";f.accept=".json";f.onchange=async()=>{try{const j=JSON.parse(await f.files[0].text());for(const k in j)IM[k+":"+S.l]=j[k];localStorage.im=JSON.stringify(IM);go()}catch(e){alert("Could not read that file. Use JSON like {\"John 3:16\":\"...\"}")}};f.click()}
+V.read=readN;speechSynthesis.onvoiceschanged=()=>{};go();
+</script><script>
+let DP;const sa=matchMedia("(display-mode: standalone)").matches;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e;if(!sa)$("#inst").hidden=false});
+if(!sa&&/iphone|ipad/i.test(navigator.userAgent))$("#inst").hidden=false;
+$("#inst").onclick=async()=>{if(DP){DP.prompt();await DP.userChoice;DP=null;$("#inst").hidden=true}else alert("iPhone: tap Share, then Add to Home Screen.\nChrome: open the ⋮ menu, then Install app.")};
+addEventListener("appinstalled",()=>$("#inst").hidden=true);
+const net=()=>{const p=$("#net");p.textContent=navigator.onLine?"Online":"Offline";p.className=navigator.onLine?"":"off"};
+addEventListener("online",net);addEventListener("offline",net);net();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+function fs(d){S.fz=Math.min(28,Math.max(14,(S.fz||18)+d));localStorage.fz=S.fz;document.body.style.fontSize=S.fz+"px"}
+S.fz=+localStorage.fz||18;fs(0);
+const h0=location.hash.slice(1);if(V[h0]){S.t=h0;go()}
+</script><script>
+$("#open").onclick=()=>{$("#cover").classList.add("gone")};
+addEventListener("keydown",e=>{if(e.key=="Enter"||e.key=="Escape")$("#cover").classList.add("gone")});
+</script><script>
+let HL=JSON.parse(localStorage.hl||"{}"),RS=[],back_=false;const HS=[];
+const ALL=TS.flat(),rf=(b,c,v)=>b+" "+c+":"+v,cls={y:"hy",g:"hg",b:"hb",p:"hp"};
+const snap=()=>JSON.stringify([S.t,S.bk,S.ch,S.ts]);let cur=snap();const go0=go;
+go=function(){const n=snap();if(n!=cur&&!back_){HS.push(cur);history.pushState(null,"")}back_=false;cur=n;go0();if(S.t!="read")pick(-1)};
+function goBack(){if(!HS.length){toast("You are at the start");return}[S.t,S.bk,S.ch,S.ts]=JSON.parse(HS.pop());back_=true;cur=snap();go0();scrollTo(0,0)}
+addEventListener("popstate",()=>{if(HS.length)goBack();else{ex();history.pushState(null,"")}});history.pushState(null,"");
+function toast(t){const d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#16302a;color:#fff;padding:10px 18px;border-radius:99px;z-index:130;font:14px system-ui";document.body.append(d);setTimeout(()=>d.remove(),1600)}
+function home(){$("#cover").classList.remove("gone")}
+function ex(){$("#byet").textContent="Exit Bible?";$("#byeb").hidden=false;$("#bye").classList.add("on")}
+function exYes(){window.close();setTimeout(()=>{$("#byet").textContent="Thank you for reading. You can now close this window or swipe the app away.";$("#byeb").hidden=true},300)}
+// ---- verses, highlight, tools
+async function load(){const bk=S.bk,ch=S.ch,e=await en(bk,ch),box=$("#ch");if(!box||bk!=S.bk||ch!=S.ch)return;
+ const sm=(B[bk]&&B[bk][ch])||[],len=Math.max(e?e.length:0,sm.length);VS=[];let h=`<h2>${bk} ${ch}</h2><p style="font:13px system-ui;opacity:.7;margin-top:-8px">Tap a verse to highlight, copy or share.</p>`;
+ for(let i=0;i<len;i++){const x=e?e[i]:(sm[i]&&sm[i].en);if(!x)continue;const t=S.l=="en"?x:tr(bk,ch,i);VS[i]=t||x;const c=HL[rf(bk,ch,i+1)];
+  h+=`<p class="v ${c?cls[c]:""}" id="v${i}" onclick="pick(${i})"><b>${i+1}</b>${t||`<span style="opacity:.6">${x}</span> <em style="font:13px system-ui;color:#9a6b00">[${L[S.l]} not added yet]</em>`}</p>`}
+ box.innerHTML=VS.length?h:(BEF?failH():"<p>Opening this chapter…</p>");if(!VS.length&&!BEF)setTimeout(()=>{if(S.t=="read"&&bk==S.bk&&ch==S.ch)load()},4000);
+ if(S.jv){const el=$("#v"+(S.jv-1));if(el){el.scrollIntoView({block:"center"});el.classList.add("flash")}S.jv=null}}
+function pick(i){S.sel=S.sel===i?-1:i;document.querySelectorAll(".v").forEach(p=>p.classList.toggle("sel",p.id=="v"+S.sel));
+ $("#sel").classList.toggle("on",S.sel>=0);if(S.sel>=0)$("#selr").textContent=rf(S.bk,S.ch,S.sel+1)}
+function hl(c){const k=rf(S.bk,S.ch,S.sel+1);if(c)HL[k]=c;else delete HL[k];localStorage.hl=JSON.stringify(HL);
+ const p=$("#v"+S.sel);p.classList.remove("hy","hg","hb","hp");if(c)p.classList.add(cls[c]);toast(c?"Highlighted":"Highlight removed")}
+const vtxt=()=>VS[S.sel]+" — "+rf(S.bk,S.ch,S.sel+1)+" ("+(S.l=="en"?"KJV":L[S.l])+")";
+function cp(){navigator.clipboard.writeText(vtxt()).then(()=>toast("Copied"))}
+function shr(){navigator.share?navigator.share({text:vtxt()}):cp()}
+function svs(){sv0(rf(S.bk,S.ch,S.sel+1))}
+function sv0(id){if(!S.sv.includes(id))S.sv.push(id);localStorage.sv=JSON.stringify(S.sv);toast("Saved "+id)}
+sv=function(id){sv0(id)};
+// ---- search
+V.search=()=>`<div class="card"><input id="q" type="search" placeholder="Search a verse or word: John 3:16, Psalms 23, love" value="${(S.q||"").replace(/"/g,"&quot;")}" onkeydown="if(event.key=='Enter')doSearch()"><div class="row"><button class="pri" onclick="doSearch()">Search</button><button onclick="S.q='';S.rh='';go()">Clear</button></div></div><div id="res">${S.rh||""}</div>`;
+function jr(n){const r=RS[n];S.bk=r[0];S.ch=r[1];S.jv=r[2];S.ts=TS[0].some(x=>x[0]==r[0])?0:1;S.t="read";go();scrollTo(0,0)}
+async function doSearch(){const q=$("#q").value.trim();S.q=q;const r=$("#res");if(!q)return;
+ const m=q.match(/^([1-3]?\s?[a-z][a-z ]*?)\s*(\d+)(?:\s*[:.]\s*(\d+))?$/i);
+ if(m){const k=m[1].replace(/\s/g,"").toLowerCase(),b=ALL.find(x=>x[0].replace(/\s/g,"").toLowerCase().startsWith(k));
+  if(b&&+m[2]>=1&&+m[2]<=b[1]){S.bk=b[0];S.ch=+m[2];S.jv=m[3]?+m[3]:null;S.ts=TS[0].some(x=>x[0]==b[0])?0:1;S.t="read";go();scrollTo(0,0);return}}
+ r.innerHTML="<p>Searching…</p>";RS=[];const w=q.toLowerCase();
+ if(BE)for(const b of ALL)for(let ci=0;ci<(BE[b[0]]||[]).length&&RS.length<100;ci++)BE[b[0]][ci].forEach((t,i)=>{if(RS.length<100&&t.toLowerCase().includes(w))RS.push([b[0],ci+1,i+1,t.trim()])});
+ try{if(BE)throw 0;const c=await caches.open("bible-text"),ks=await c.keys(),nm=Object.fromEntries(ALL.map(x=>[slug(x[0]),x[0]]));
+  for(const k of ks){if(RS.length>=100)break;const u=decodeURIComponent(k.url);let bk,ch,a=u.match(/books\/([^/]+)\/chapters\/(\d+)\.json/);
+   if(a){bk=nm[a[1]];ch=+a[2]}else if(a=u.match(/bible-api\.com\/(.+?) (\d+)\?/)){const f=ALL.find(x=>x[0].toLowerCase()==a[1].toLowerCase());bk=f&&f[0];ch=+a[2]}
+   if(!bk)continue;try{const j=await(await c.match(k)).json(),vs=(j.data||j.verses).map(x=>x.text);
+    vs.forEach((t,i)=>{if(RS.length<100&&t.toLowerCase().includes(w))RS.push([bk,ch,i+1,t.trim()])})}catch(e){}}}catch(e){}
+ if(S.l!="en")for(const k in IM){if(k.endsWith(":"+S.l)&&IM[k].toLowerCase().includes(w)&&RS.length<100){const mm=k.slice(0,k.lastIndexOf(":")).match(/^(.+) (\d+):(\d+)$/);if(mm)RS.push([mm[1],+mm[2],+mm[3],IM[k]])}}
+ const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
+ S.rh=RS.length?`<p style="font:14px system-ui">${RS.length}${RS.length>=100?"+":""} verses found. Tap one to open it.</p>`+RS.map((x,n)=>`<div class="card res" onclick="jr(${n})"><b>${rf(x[0],x[1],x[2])}</b><br>${x[3].replace(re,"<mark>$1</mark>")}</div>`).join(""):`<div class="card"><p>No verses found for “${q.replace(/</g,"&lt;")}”.</p><p style="font:14px system-ui">Searching words works on chapters saved on this device. Go to Read and press <b>Download whole Bible for offline</b> once, then search any word. To jump straight to a verse, type it like <b>John 3:16</b>.</p></div>`;
+ if(S.t=="search")r.innerHTML=S.rh}
+// ---- saved + highlights
+V.saved=()=>{const row=(x,c)=>{const m=x.match(/^(.+) (\d+):(\d+)$/);return m?`<p class="res ${c?cls[c]:""}" style="padding:6px" onclick="RS=[['${m[1]}',${m[2]},${m[3]}]];jr(0)">${x}</p>`:""};
+ const hs=Object.keys(HL);return`<div class="card"><h2>Saved verses</h2>${S.sv.length?S.sv.map(x=>row(x)).join(""):"<p>Nothing saved yet. Tap a verse, then Save.</p>"}</div><div class="card"><h2>My highlights</h2>${hs.length?hs.map(x=>row(x,HL[x])).join(""):"<p>No highlights yet. Tap a verse, then choose a colour.</p>"}</div>`};
+document.querySelector('nav [data-t="search"]').onclick=()=>{S.t="search";go();scrollTo(0,0)};
+go();
+</script><script>
+let WH=JSON.parse(localStorage.wh||"{}"),PEND=null,PD=false;const VT={};cls.o="ho";cls.v="hv";
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function mk(t,rs){if(!rs||!rs.length)return esc(t);let o="",p=0;rs.forEach(([a,b,k])=>{if(a<p||a>=t.length)return;b=Math.min(b,t.length);o+=esc(t.slice(p,a))+`<span class="w ${cls[k]}">${esc(t.slice(a,b))}</span>`;p=b});return o+esc(t.slice(p))}
+function hs(){const v=$("#hq").value.trim();if(!v)return;S.q=v;S.t="search";go();scrollTo(0,0);doSearch()}
+async function load(){const bk=S.bk,ch=S.ch,e=await en(bk,ch),box=$("#ch");if(!box||bk!=S.bk||ch!=S.ch)return;
+ const sm=(B[bk]&&B[bk][ch])||[],len=Math.max(e?e.length:0,sm.length);VS=[];let h=`<h2>${bk} ${ch}</h2><p style="font:13px system-ui;opacity:.7;margin-top:-8px">Select words to mark them with the marker pen. Tap a verse to highlight all of it.</p>`;
+ for(let i=0;i<len;i++){const x=e?e[i]:(sm[i]&&sm[i].en);if(!x)continue;const t=S.l=="en"?x:tr(bk,ch,i),r=rf(bk,ch,i+1),c=HL[r];VS[i]=t||x;VT[r]=t||x;
+  h+=`<p class="v ${c?cls[c]:""}" id="v${i}" onclick="pick(${i})"><b>${i+1}</b><span class="vt ${t?"":"dim"}" data-r="${r}">${mk(t||x,WH[r])}</span>${t?"":` <em style="font:13px system-ui;color:#9a6b00">[${L[S.l]} not added yet]</em>`}</p>`}
+ box.innerHTML=VS.length?h:(BEF?failH():"<p>Opening this chapter…</p>");if(!VS.length&&!BEF)setTimeout(()=>{if(S.t=="read"&&bk==S.bk&&ch==S.ch)load()},4000);
+ if(S.jv){const el=$("#v"+(S.jv-1));if(el){el.scrollIntoView({block:"center"});el.classList.add("flash")}S.jv=null}}
+function pick(i){if(i>=0&&String(getSelection()))return;S.sel=S.sel===i?-1:i;document.querySelectorAll(".v").forEach(p=>p.classList.toggle("sel",p.id=="v"+S.sel));
+ $("#sel").classList.toggle("on",S.sel>=0);if(S.sel>=0)$("#selr").textContent=rf(S.bk,S.ch,S.sel+1)}
+const hidePen=()=>{$("#pen").classList.remove("on");PEND=null};
+$("#pen").addEventListener("pointerdown",e=>{e.preventDefault();PD=true;setTimeout(()=>PD=false,700)});
+document.addEventListener("selectionchange",()=>{const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount){if(!PD)hidePen();return}
+ const r=sel.getRangeAt(0),q=n=>n.nodeType==1?n:n.parentElement,a=q(r.startContainer).closest(".vt"),b=q(r.endContainer).closest(".vt");
+ if(!a||a!==b){if(!PD)hidePen();return}
+ const pre=document.createRange();pre.selectNodeContents(a);pre.setEnd(r.startContainer,r.startOffset);const s=pre.toString().length;
+ PEND={ref:a.dataset.r,s,e:s+r.toString().length};
+ const R=r.getBoundingClientRect(),p=$("#pen");p.classList.add("on");const w=p.offsetWidth;
+ p.style.left=Math.max(8,Math.min(innerWidth-w-8,R.left+R.width/2-w/2))+"px";p.style.top=(R.top>130?R.top-56:R.bottom+14)+"px"});
+function penC(c){if(!PEND)return;const{ref,s,e}=PEND;let rs=[];(WH[ref]||[]).forEach(([a,b,k])=>{if(b<=s||a>=e){rs.push([a,b,k]);return}if(a<s)rs.push([a,s,k]);if(b>e)rs.push([e,b,k])});
+ if(c)rs.push([s,e,c]);rs.sort((x,y)=>x[0]-y[0]);if(rs.length)WH[ref]=rs;else delete WH[ref];localStorage.wh=JSON.stringify(WH);
+ const el=document.querySelector('.vt[data-r="'+ref+'"]');if(el)el.innerHTML=mk(VT[ref],WH[ref]);getSelection().removeAllRanges();hidePen();toast(c?"Marked":"Mark erased")}
+V.saved=()=>{const row=(x,c)=>{const m=x.match(/^(.+) (\d+):(\d+)$/);return m?`<p class="res ${c?cls[c]:""}" style="padding:6px" onclick="RS=[['${m[1]}',${m[2]},${m[3]}]];jr(0)">${x}</p>`:""};
+ const hs2=[...new Set([...Object.keys(HL),...Object.keys(WH)])];return`<div class="card"><h2>Saved verses</h2>${S.sv.length?S.sv.map(x=>row(x)).join(""):"<p>Nothing saved yet. Tap a verse, then Save.</p>"}</div><div class="card"><h2>My highlights</h2>${hs2.length?hs2.map(x=>row(x,HL[x])).join(""):"<p>No highlights yet. Select words or tap a verse to mark it.</p>"}</div>`};
+go();
+</script><script>
+async function en(bk,ch){
+ if(BE&&BE[bk]&&BE[bk][ch-1])return BE[bk][ch-1];
+ try{const r=await fetch(`https://cdn.jsdelivr.net/gh/wldeh/bible-api/bibles/en-kjv/books/${slug(bk)}/chapters/${ch}.json`);if(!r.ok)throw 0;const j=await r.json();return j.data.map(x=>x.text.trim())}catch(e){}
+ try{const r=await fetch(`https://bible-api.com/${encodeURIComponent(bk+" "+ch)}?translation=kjv`);if(!r.ok)throw 0;const j=await r.json();return j.verses.map(x=>x.text.trim())}catch(e){}
+ return null}
+function tr(bk,ch,i){const s=(B[bk]&&B[bk][ch]&&B[bk][ch][i])||{},t=BT[S.l]&&BT[S.l][bk]&&BT[S.l][bk][ch-1]&&BT[S.l][bk][ch-1][i];return t||IM[bk+" "+ch+":"+(i+1)+":"+S.l]||s[S.l]}
+async function dl(){if(BE)return;const q=[];ALL.forEach(([b,n])=>{for(let c=1;c<=n;c++)q.push([b,c])});let d=0,f=0;
+ const bn=document.createElement("div");bn.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:64px;background:#16302a;color:#fff;padding:8px 16px;border-radius:99px;z-index:60;font:13px system-ui;max-width:90vw;text-align:center";document.body.append(bn);
+ const w=async()=>{while(q.length){const[b,c]=q.shift();if(!await en(b,c))f++;bn.textContent="Saving the Bible for offline use… "+Math.round(++d/11.89)+"%"}};
+ await Promise.all([w(),w(),w(),w()]);
+ if(f){bn.textContent="Some chapters did not save. The app will retry next time you are online."}else{localStorage.dl=1;bn.textContent="✔ The whole Bible is saved for offline use";const x=$("#st");if(x)x.textContent="✔ The whole Bible is saved on this device and works offline."}
+ setTimeout(()=>bn.remove(),3500)}
+const lstB=x=>x&&typeof x=="object"&&!Array.isArray(x)&&!x.verses?Object.keys(x).sort((a,b)=>a-b).map(k=>x[k]):x;
+const chB=c=>(c&&c.verses?lstB(c.verses):lstB(c)).map(v=>(typeof v=="object"?v.text:v).trim());
+function normB(j){const it=Array.isArray(j)?j:lstB(j.books),o={};ALL.forEach(([n],i)=>{o[n]=lstB(it[i].chapters).map(chB)});return o}
+const okB=o=>Object.keys(o).length==66;
+const KJV="https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/en_kjv.json",LGU="https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/lg_olcb.json";
+var ERR=[];
+const idb=()=>new Promise((a,b)=>{const r=indexedDB.open("bible",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>a(r.result);r.onerror=()=>b()});
+async function idbGet(k){try{const d=await idb();return await new Promise(a=>{const q=d.transaction("f").objectStore("f").get(k);q.onsuccess=()=>a(q.result);q.onerror=()=>a(null)})}catch(e){return null}}
+async function idbSet(k,v){try{const d=await idb();return await new Promise(a=>{const t=d.transaction("f","readwrite");t.objectStore("f").put(v,k);t.oncomplete=()=>a(1);t.onerror=()=>a(0)})}catch(e){return 0}}
+async function getJ(u,bn){const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);if(!r.body||!bn)return r.json();const rd=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;p.push(value);n+=value.length;bn.textContent="Downloading the Bible… "+(n/1048576).toFixed(1)+" MB"}return JSON.parse(await new Blob(p).text())}
+async function loadBE(){ERR=[];if(!/^https?:/.test(location.protocol))ERR.push("The app was opened as a file ("+location.protocol+"). Upload it to a website host.");
+ const sv=await idbGet("en");if(sv&&okB(sv)){BE=sv;BEF=false;localStorage.dl=1;go();return true}
+ const bn=document.createElement("div");bn.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:64px;background:#16302a;color:#fff;padding:8px 16px;border-radius:99px;z-index:60;font:13px system-ui";
+ for(const u of ["bible-en.json",KJV,"https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json"]){try{if(u[0]!="b"&&!bn.isConnected){bn.textContent="Downloading the Bible…";document.body.append(bn)}
+  const j=await getJ(u,bn),o=u[0]=="b"?j:normB(j);if(okB(o)){BE=o;BEF=false;localStorage.dl=1;idbSet("en",o);bn.textContent="✔ The whole Bible is saved for offline use";setTimeout(()=>bn.remove(),3000);go();return true}ERR.push(u.slice(0,45)+": unexpected file")}catch(e){ERR.push(u.slice(0,45)+": "+(e&&e.message||e))}}
+ bn.remove();BEF=true;return false}
+function failH(){return`<p><b>The Bible could not be downloaded.</b></p><p style="font:12px system-ui;opacity:.7">${ERR.map(x=>x.replace(/</g,"&lt;")).join("<br>")}</p><p><button class="pri" onclick="retryBE()">Try again</button> <button onclick="pickB('en')">Load Bible file</button></p><p style="font:13px system-ui">No luck? On your phone open <a href="https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json" target="_blank">this link</a>, save the page as a file, then tap <b>Load Bible file</b> and choose it. It stays on the device for good.</p>`}
+function pickB(k){const f=document.createElement("input");f.type="file";f.accept=".json,application/json,text/plain";f.onchange=async()=>{try{const j=JSON.parse(await f.files[0].text()),o=Array.isArray(j)||j.books?normB(j):j;
+  if(!okB(o))throw 0;await idbSet(k,o);if(k=="en"){BE=o;BEF=false;localStorage.dl=1}else BT[k]=o;toast("Bible file loaded");go()}catch(e){alert("That file could not be read. Choose the full Bible .json file.")}};f.click()}
+function retryBE(){BEF=false;BEP=loadBE();go();BEP.then(()=>go())}
+BEP=loadBE();BEP.then(ok=>{if(!ok&&!localStorage.dl&&navigator.onLine)dl()});
+["lg","rn"].forEach(k=>fetch("bible-"+k+".json").then(r=>r.ok?r.json():Promise.reject()).then(j=>{BT[k]=j;go()}).catch(()=>{if(k=="lg")idbGet("lg").then(v=>{if(v&&okB(v)){BT.lg=v;go()}else return getJ(LGU).then(j=>{BT.lg=normB(j);idbSet("lg",BT.lg);go()})}).catch(()=>{})}));
+</script></body></html>
